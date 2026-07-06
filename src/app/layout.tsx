@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Montserrat } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import SiteLayout from "@/components/layout/SiteLayout";
 import "./globals.css";
 
@@ -60,6 +61,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${montserrat.variable} h-full`}>
       <body className="min-h-full flex flex-col antialiased">
         <SiteLayout>{children}</SiteLayout>
+        <Analytics />
       </body>
     </html>
   );
