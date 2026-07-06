@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+:root {
+  --ox-navy: #001b3d;
+  --ox-navy-light: #002855;
+  --ox-navy-dark: #001028;
+  --ox-red: #e31e24;
+  --ox-red-dark: #c41920;
+  --ox-white: #ffffff;
+  --ox-gray-50: #f8fafc;
+  --ox-gray-100: #f1f5f9;
+  --ox-gray-200: #e2e8f0;
+  --ox-gray-600: #475569;
+  --ox-gray-800: #1e293b;
+}
+
+@theme inline {
+  --color-ox-navy: var(--ox-navy);
+  --color-ox-navy-light: var(--ox-navy-light);
+  --color-ox-navy-dark: var(--ox-navy-dark);
+  --color-ox-red: var(--ox-red);
+  --color-ox-red-dark: var(--ox-red-dark);
+  --color-ox-gray-50: var(--ox-gray-50);
+  --color-ox-gray-100: var(--ox-gray-100);
+  --color-ox-gray-200: var(--ox-gray-200);
+  --color-ox-gray-600: var(--ox-gray-600);
+  --color-ox-gray-800: var(--ox-gray-800);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-montserrat);
+}
+
+.font-display {
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ox-white);
+  color: var(--ox-gray-800);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 27, 61, 0.08);
+}
+
+.glass-card-dark {
+  background: rgba(0, 27, 61, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--ox-navy) 0%, var(--ox-red) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, var(--ox-navy-dark) 0%, var(--ox-navy) 50%, var(--ox-navy-light) 100%);
+}
+
+.section-padding {
+  @apply px-4 sm:px-6 lg:px-8 py-16 lg:py-24;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotateY(0deg); }
+  50% { transform: translateY(-12px) rotateY(5deg); }
+}
+
+@keyframes rotate3d {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+@keyframes splash {
+  0%, 100% { transform: scale(1) translateY(0); opacity: 0.6; }
+  50% { transform: scale(1.1) translateY(-10px); opacity: 0.8; }
+}
+
+@keyframes ripple {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-rotate3d {
+  animation: rotate3d 8s linear infinite;
+}
+
+.animate-splash {
+  animation: splash 3s ease-in-out infinite;
+}
+
+.animate-ripple {
+  animation: ripple 2s ease-out infinite;
+}
+
+.water-splash-bg {
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+}
+
+.glow-platform {
+  background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.4) 0%, transparent 70%);
+  box-shadow: 0 0 60px rgba(59, 130, 246, 0.3), 0 0 120px rgba(59, 130, 246, 0.1);
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-ox-red text-white font-semibold rounded-lg transition-all duration-300 hover:bg-ox-red-dark hover:shadow-lg hover:shadow-ox-red/25 hover:-translate-y-0.5;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-transparent border-2 border-white text-white font-semibold rounded-lg transition-all duration-300 hover:bg-white hover:text-ox-navy;
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-transparent border-2 border-ox-navy text-ox-navy font-semibold rounded-lg transition-all duration-300 hover:bg-ox-navy hover:text-white;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ox-gray-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ox-navy);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ox-navy-light);
+}
